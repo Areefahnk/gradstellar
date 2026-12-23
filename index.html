@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GradStellar</title>
+<meta name="description" content="GradStellar is a community of students and graduates who keep learning after the degree, and turn back to help the next person up.">
+<meta property="og:title" content="GradStellar">
+<meta property="og:description" content="Every grad shines differently. A community that keeps learning after the degree.">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="GradStellar, back to top"><img src="assets/logo-light.png" alt="" width="44" height="46"><span>GradStellar</span></a>
+  <nav id="menu" aria-label="Main">
+    <a href="#path">The path</a>
+    <a href="#lab">Star lab</a>
+    <a href="#community">Community</a>
+    <a href="#together">Orbit</a>
+    <a href="#coop">C.O.O.P.</a>
+    <a href="founder.html">Founder</a>
+    <a class="pill" href="#join">Add your star</a>
+  </nav>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  <div class="comet" id="comet" aria-hidden="true"><svg viewBox="0 0 120 24" width="120" height="24"><path d="M2 12 L104 11.2 L104 12.8 Z"/><path d="M108 3l2.6 6 6.4.6-4.8 4.3 1.4 6.4-5.6-3.4-5.6 3.4 1.4-6.4L99 9.6l6.4-.6z"/></svg></div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <canvas id="hole" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <h1>Every grad shines differently</h1>
+    <p>GradStellar is a community of students and graduates who keep learning after the degree, then turn around and help the next person up.</p>
+    <div class="acts"><a class="btn" href="#path">Find your path</a><a class="btn ghost" href="#community">Meet the community</a></div>
+  </div>
+  <p class="hint" aria-hidden="true">Move around. Space bends with you.</p>
+</section>
+
+<section class="creed">
+  <p class="light-up" id="creed">Learning does not end with a degree. It begins a new journey. The universe of tech is vast, and nobody should have to cross it alone. So we learn the foundations, look behind the scenes, build something real, and help someone else grow.</p>
+  <dl class="log">
+    <div><dt>students have learned AI and ML with us</dt><dd><b data-n="500">500</b>+</dd></div>
+    <div><dt>AI/ML bootcamps, one of them inside an organisation</dt><dd><b data-n="3">3</b></dd></div>
+    <div><dt>technology hackathons</dt><dd><b data-n="2">2</b></dd></div>
+    <div><dt>the year a few engineers decided to give back</dt><dd><b>2022</b></dd></div>
+  </dl>
+</section>
+
+<section class="path" id="path">
+  <div class="wrap">
+    <div class="head">
+      <h2>InternStellar, a route from first line of code to first internship</h2>
+      <p>Scattered tutorials leave you drifting. This is a route we are shaping for second-year students, with a clear next stop every time. Pick a world and fly there.</p>
+    </div>
+  </div>
+  <div class="sky-scroll" id="skyScroll" tabindex="0" aria-label="Learning route, scrolls sideways on small screens">
+    <div class="sky" id="sky">
+      <svg viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true"><path id="orbit" d="M70 300 C 180 90 250 90 330 210 S 480 370 580 250 S 730 70 830 170 S 990 370 1130 130"/><path id="flown" d="M70 300 C 180 90 250 90 330 210 S 480 370 580 250 S 730 70 830 170 S 990 370 1130 130"/></svg>
+      <div class="ship" id="ship" aria-hidden="true"><svg viewBox="0 0 80 60" width="62"><path d="M20 28v14c0 5 40 5 40 0V28L40 37z" fill="#c9c6bd"/><path d="M40 6 76 22 40 38 4 22z" fill="#f8f7f1"/><path d="M40 22 14 27v16" fill="none" stroke="#ecb220" stroke-width="2.5"/><path d="M11 42h6l2 12h-10z" fill="#ecb220"/></svg></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <article class="stop" id="stop" aria-live="polite">
+      <div><h3 id="sName"></h3><p id="sWhat"></p></div>
+      <div><h4>You leave with</h4><p id="sGain"></p></div>
+      <div class="steer"><button id="prev" aria-label="Previous stop">←</button><button id="next">Next stop →</button></div>
+    </article>
+  </div>
+</section>
+
+<section class="lab" id="lab">
+  <div class="wrap split">
+    <div class="lab-copy">
+      <h2>We always show you what happens behind the scenes</h2>
+      <p>Most courses hand you one line of code. We open it up. This is k-means clustering, the same idea we taught at our very first workshop, running on a sky full of stars.</p>
+      <p class="say" id="say" aria-live="polite">Tap the sky to add stars, then take a step.</p>
+      <div class="ctl">
+        <button class="btn dark" id="kStep">Take a step</button>
+        <button class="btn line" id="kRun">Run it all</button>
+        <button class="btn line" id="kNew">New sky</button>
+      </div>
+      <label class="k" for="kNum">Guides in the sky <output id="kOut" for="kNum">3</output><input type="range" id="kNum" min="2" max="5" value="3"></label>
+    </div>
+    <div class="scope"><canvas id="km" role="img" aria-label="Interactive k-means clustering of stars"></canvas><p id="kStat"></p></div>
+  </div>
+  <div class="wrap ways">
+    <div><h3>Start with a story</h3><p>Every concept arrives inside a problem worth solving, so you know why it exists before you learn how it works.</p></div>
+    <div><h3>Follow a map</h3><p>Roadmaps tell you what comes next. Labs make sure it stays with you.</p></div>
+    <div><h3>Work like a team</h3><p>Design thinking, development lifecycles and real company use cases, practised together on projects.</p></div>
+  </div>
+</section>
+
+<section class="community" id="community">
+  <div class="wrap head">
+    <h2>In learning we teach, and in teaching we learn</h2>
+    <p>It started with a few friends, one classroom and a k-means slide. The idea has not changed since: whoever learns something first turns around and shows the next person.</p>
+  </div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Community photos, scroll sideways"></div>
+  <div class="wrap reel-nav"><p>Swipe or drag through the album</p><div><button id="rPrev" aria-label="Previous photos">←</button><button id="rNext" aria-label="More photos">→</button></div></div>
+  <div class="wrap team">
+    <figure><img src="assets/photos/bits-goa-team.webp" alt="Seven GradStellar members in formal wear on the BITS Pilani Goa campus" width="1116" height="900" loading="lazy"></figure>
+    <div>
+      <h3>The bigger the dream, the more important the team</h3>
+      <p>Seven of us travelled to BITS Pilani’s Goa campus to present a community project using artificial intelligence for rural healthcare. It is still the photo we come back to.</p>
+      <ul>
+        <li><b>Grad Talks</b> People a few steps ahead tell you how it really went, starting with a graduate student’s honest tour of data science.</li>
+        <li><b>Activity-based learning</b> Teachable Machine with school students in classes 9 to 12, where the first model they train can tell happy from sad.</li>
+        <li><b>Student meet-ups</b> We come to your campus, answer everything, and stay after the slides end.</li>
+        <li><b>Fresh Orbit</b> Short videos that keep you close to what is new in tech, made after our own nine to five.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap"><div class="meet">
+    <img src="assets/photos/areefa.webp" alt="Areefa, founder of GradStellar" width="150" height="150" loading="lazy">
+    <div><h3>Started by a teacher at heart</h3><p>Areefa began GradStellar with a gang of engineering friends in 2022, and still spends evenings making hard ideas feel simple.</p></div>
+    <a class="btn" href="founder.html">Meet Areefa</a>
+  </div></div>
+</section>
+
+<section class="tse" id="together">
+  <div class="wrap head">
+    <h2>Community orbit</h2>
+    <p>When people who build meet people who care, good things start circling each other. Tap a world and listen from the communities we have grown with.</p>
+  </div>
+  <div class="wrap">
+    <div class="orb" id="orb" role="group" aria-label="Communities in our orbit">
+      <svg viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="600" cy="184" rx="492" ry="120"/><ellipse cx="600" cy="184" rx="300" ry="78"/></svg>
+      <div class="sun"><img src="assets/logo-dark.png" alt="GradStellar" width="92" height="97"></div>
+    </div>
+    <article class="listen" id="listen" aria-live="polite">
+      <div class="words">
+        <h3 id="lFrom"></h3>
+        <blockquote id="lQuote"></blockquote>
+        <p class="by" id="lBy"></p>
+        <p id="lStory"></p>
+        <div class="acts"><a class="btn dark" id="lLink"></a><div class="turn"><button id="oPrev" aria-label="Previous community">←</button><button id="oNext" aria-label="Next community">→</button></div></div>
+      </div>
+      <div class="pics" id="pics"></div>
+    </article>
+  </div>
+  <dialog class="big" id="big" aria-label="Photo"><img id="bigImg" alt=""><button id="bigX">Close</button></dialog>
+</section>
+
+<section class="built" id="built">
+  <div class="wrap head">
+    <h2>The booking home we built together</h2>
+    <p>T से Therapy needed more than a website. We made an online booking system around the way Tejaswini works, so finding support takes a few calm steps. Tap through it.</p>
+  </div>
+  <div class="wrap show">
+    <div class="laptop">
+      <div class="screen" id="screen" aria-live="polite"></div>
+      <div class="base" aria-hidden="true"></div>
+    </div>
+    <div class="feats" id="feats" role="group" aria-label="Parts of the booking system"></div>
+  </div>
+  <div class="wrap">
+    <ul class="more" id="more"></ul>
+    <div class="acts"><a class="btn dark" href="https://tsetherapy.com/" target="_blank" rel="noopener">See it live at tsetherapy.com ↗</a><a class="btn line" href="#invite">Need something like this? ↓</a></div>
+  </div>
+</section>
+
+<section class="want" id="invite">
+  <div class="wrap split">
+    <form class="wish" id="wish">
+      <h2>Want us in your orbit?</h2>
+      <p>A classroom, a club, a support circle, a group of friends with an idea. Tell us who you are gathering, and we will see what we can make together.</p>
+      <label for="cName">Your community’s name<input id="cName" maxlength="28" autocomplete="organization" placeholder="Sunday Coders"></label>
+      <fieldset><legend>We are</legend><div class="chips" id="cWho"></div></fieldset>
+      <fieldset><legend>We would love</legend><div class="chips" id="cWhat"></div></fieldset>
+      <fieldset class="reach"><legend>How do we reach you?</legend>
+        <label for="cYou">Your name<input id="cYou" maxlength="60" autocomplete="name"></label>
+        <label for="cMail">Email<input id="cMail" type="email" maxlength="120" autocomplete="email"></label>
+        <label for="cTel">WhatsApp number, only if you like<input id="cTel" type="tel" maxlength="20" autocomplete="tel"></label>
+        <input class="trap" id="cSite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="tiny">We only use this to reply to you. Under 18? Please ask a teacher or parent to write to us.</p>
+      </fieldset>
+    </form>
+    <div class="note">
+      <p>Your note to us</p>
+      <p id="cNote" class="hand"></p>
+      <div class="acts"><button class="btn dark" id="cSend" type="submit" form="wish">Send to GradStellar</button><a class="btn line" id="cInsta" href="https://ig.me/m/the.gradstellars" target="_blank" rel="noopener">Copy and open Instagram ↗</a></div>
+      <p class="tiny" id="cStat" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="coop" id="coop">
+  <div class="wrap split">
+    <div>
+      <h2>Meet C.O.O.P., the librarian we are dreaming up</h2>
+      <p>You save a brilliant post and never see it again. C.O.O.P. is our idea for a companion that remembers what you saved and finds it by meaning, not by title. It is still on the drawing board, and we would love your help building it.</p>
+      <p class="full">Centralized Online Archival and Open-source Pathfinder</p>
+      <div class="ask" id="ask" role="group" aria-label="Ask C.O.O.P."></div>
+      <p class="reply" id="reply" aria-live="polite">Pick a question. I will look through a sample shelf.</p>
+    </div>
+    <button class="bot" id="bot" aria-label="Make C.O.O.P. move"><span></span><span></span><span></span><span></span></button>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <canvas id="yours" aria-hidden="true"></canvas>
+  <div class="wrap join-in">
+    <h2>There is a place in this sky for you</h2>
+    <p>Tell us what makes you curious. We will light your star and point you to a first stop.</p>
+    <form id="form">
+      <label for="who">Your name<input id="who" maxlength="24" autocomplete="given-name" required></label>
+      <label for="why">I am curious about<select id="why"></select></label>
+      <button class="btn">Light my star</button>
+    </form>
+    <div class="lit" id="lit" hidden aria-live="polite">
+      <p id="litText"></p>
+      <div class="acts"><button class="btn" id="copy">Copy my hello</button><a class="btn ghost" href="https://www.instagram.com/the.gradstellars/" target="_blank" rel="noopener">Say it on Instagram ↗</a></div>
+    </div>
+    <p class="small">Your star stays on this device. We only hear from you when you say hello.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="hill" id="hill" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="foot">
+    <div><img src="assets/logo-light.png" alt="GradStellar" width="76" height="80"><p>Made by a community of students and graduates, after hours, with heart.</p></div>
+    <nav aria-label="Footer"><a href="#path">The path</a><a href="#lab">Star lab</a><a href="#community">Community</a><a href="#together">Orbit</a><a href="#coop">C.O.O.P.</a>
+    <a href="founder.html">Founder</a></nav>
+    <nav aria-label="Social"><a href="https://www.instagram.com/the.gradstellars/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.linkedin.com/company/gradstellar" target="_blank" rel="noopener">LinkedIn ↗</a></nav>
+  </div>
+</footer>
+<script src="js/blackhole.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
